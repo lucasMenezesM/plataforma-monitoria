@@ -30,5 +30,23 @@ cursos.each do |dados|
   )
 end
 
+usuarios = [
+  { email: "admin@email.com", password: "123456", password_confirmation: "123456", nome: "Admin", perfil: :admin, matricula: "111111111", telefone: "999999999" },
+  { email: "aluno@email.com", password: "123456", password_confirmation: "123456", nome: "Aluno", perfil: :aluno, matricula: "222222222", telefone: "888888888" },
+  { email: "monitor@email.com", password: "123456", password_confirmation: "123456", nome: "Monitor", perfil: :monitor, matricula: "333333333", telefone: "777777777" }
+]
+
+usuarios.each do |dados|
+  Usuario.find_or_create_by!(email: dados[:email]) do |u|
+    u.password = dados[:password]
+    u.password_confirmation = dados[:password_confirmation]
+    u.nome = dados[:nome]
+    u.perfil = dados[:perfil]
+    u.matricula = dados[:matricula]
+    u.telefone = dados[:telefone]
+  end
+end
+
 puts "Seeds concluídas com sucesso!"
 puts "Total de cursos no banco: #{Curso.count}"
+puts "Total de Usuarios no banco: #{Usuario.count}"
